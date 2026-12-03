@@ -1,0 +1,581 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #e2e8f0;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* =====================================
+   CENTERED APPLICATION LAYOUT
+===================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  display: flex;
+  width: 100%;
+  max-width: 1450px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f1f5f9;
+  box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #142b4a, #0b1930);
+  color: white;
+  padding: 30px 18px;
+}
+
+.sidebar h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 45px;
+  text-align: center;
+  color: #60a5fa;
+  letter-spacing: 1px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav button {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar nav button:hover {
+  background: #263f60;
+  color: white;
+}
+
+.sidebar nav button.active {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background: #f1f5f9;
+}
+
+/* =====================================
+   TOP HEADER
+===================================== */
+
+.main-content header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(110deg, #1d4ed8, #3b82f6);
+  color: white;
+  padding: 22px 28px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+.main-content header h1 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.main-content header span {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.welcome-section {
+  background: linear-gradient(110deg, #e0f2fe, #eff6ff);
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border-left: 5px solid #2563eb;
+}
+
+.welcome-section h2 {
+  color: #1e3a8a;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.welcome-section small {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* =====================================
+   DASHBOARD STATISTICS
+===================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border-top: 5px solid #3b82f6;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.stat-card:nth-child(1) {
+  border-top-color: #2563eb;
+}
+
+.stat-card:nth-child(2) {
+  border-top-color: #16a34a;
+}
+
+.stat-card:nth-child(3) {
+  border-top-color: #f59e0b;
+}
+
+.stat-card:nth-child(4) {
+  border-top-color: #dc2626;
+}
+
+.stat-card h3 {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.stat-card h1 {
+  color: #0f172a;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* =====================================
+   CONTENT CARD
+===================================== */
+
+.content-card {
+  width: 100%;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.content-card h2 {
+  font-size: 21px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.content-card p {
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.content-card small {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  color: #1e293b;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+  cursor: pointer;
+}
+
+.create-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.create-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.task-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.task-form button:hover {
+  background: #1d4ed8;
+}
+
+td button {
+  background: #f59e0b;
+  color: #111827;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+td button:hover {
+  background: #d97706;
+}
+
+td button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.task-form h3 {
+  color: #1e3a8a;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.task-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+  min-width: 650px;
+}
+
+thead {
+  background: #eaf2ff;
+}
+
+th {
+  color: #1e3a8a;
+  padding: 15px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 2px solid #dbeafe;
+}
+
+td {
+  padding: 14px 12px;
+  color: #475569;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================================
+   TASK STATUS
+===================================== */
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.Pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.Assigned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Class names containing spaces are escaped */
+.status.Manually\.Assigned {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status.Routing\.Unresolved {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* =====================================
+   SUCCESS AND ERROR MESSAGES
+===================================== */
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #16a34a;
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 18px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav button {
+    width: auto;
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .main-content header {
+    padding: 18px;
+  }
+
+  .main-content header h1 {
+    font-size: 21px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sidebar nav button {
+    font-size: 12px;
+  }
+
+  .content-card {
+    padding: 15px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+}
